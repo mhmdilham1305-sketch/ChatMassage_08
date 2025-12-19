@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Chat Message</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: rgba(46, 139, 86, 0.538);
+        }
+
+        .container {
+            border: 2px solid #ffff;
+            width: 80vh;
+            height: 50vh;
+            margin: 120px auto;
+            padding: 10px;
+            background-color: seagreen;
+            display: flex;
+            flex-direction: column;
+            border-radius: 10px;
+        }
+
+        #messagesBox {
+            flex: 1;
+            overflow-y: auto;
+            padding: 5px;
+        }
+
+        #messagesBox p {
+            padding: 6px 10px;
+            margin: 8px 0;
+            background-color: #ffff;
+            border-radius: 5px;
+            width: fit-content;
+        }
+
+        .chat {
+            display: flex;
+            border-top: 1px solid black;
+            background-color: white;
+            padding: 5px;
+            border-radius: 10px;
+        }
+
+        .chat input {
+            width: 90%;
+            padding: 6px;
+            font-size: 100%;
+        }
+
+        .chat button {
+            width: 10%;
+            padding: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <div id="messagesBox">
+            <p>Halo</p>
+            <p>Apa kabar?</p>
+            <p>Siang juga</p>
+            <p>Pak Jokowi</p>
+            <p>Sholaattt Zlaammmm</p>
+            <p>Seriuss Bangett Gwehh!!</p>
+        </div>
+
+        <div class="chat">
+            <input type="text" placeholder="Ketik pesan..." id="message">
+            <button onclick="kirimPesan()" id="button">Kirim</button>
+        </div>
+
+    </div>
+</body>
+<script>
+    let message = document.getElementById("message")
+
+    function kirimPesan() {
+        let message = document.getElementById("message").value
+        let messagesBox = document.getElementById("messagesBox")
+
+        let p = document.createElement("p")
+        p.textContent = message
+        messagesBox.appendChild(p)
+        document.getElementById('message').value = ""
+
+        messagesBox.scrollTop = messagesBox.scrollHeight
+    }
+
+    message.addEventListener("keypress", function (event) {
+        if (event.key === "Enter") {
+            kirimPesan()
+        }
+    })
+</script>
+
+</html>
